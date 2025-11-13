@@ -1,0 +1,924 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Navigation Header */
+.header {
+	position: fixed;
+	top: 0;
+	width: 100%;
+	background-color: #003161;
+	backdrop-filter: blur(20px);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	z-index: 1000;
+	transition: all 0.3s ease;
+  height: 90px;
+}
+
+.header.scrolled {
+	background: rgba(18, 18, 18, 0.98);
+	backdrop-filter: blur(30px);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+
+
+
+/* Navigation Container */
+.nav-container {
+	max-width: 1400px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 10px 30px;
+}
+
+/* === LOGO === */
+
+
+.logo-text {
+    display: flex;
+    flex-wrap: nowrap; /* ek hi line me rahe */
+    align-items: center;
+    gap: 5px; /* words ke beech space */
+    white-space: nowrap;
+    max-width: 100%; /* container se bahar na jaye */
+    overflow: hidden; /* agar fir bhi bada ho to cut kar de */
+    box-sizing: border-box; /* padding/margin ke saath width adjust ho */
+    padding: 0 10px; /* thoda side padding */
+    color: whitesmoke;
+}
+
+.logo-text .prism,
+.logo-text .flux {
+    display: inline-block;
+    font-size: 24px;
+    font-weight: bold; /* optional, thoda highlight ke liye */
+}
+
+/* Medium screens (tablet) */
+@media (max-width: 992px) {
+    .logo-text .prism,
+    .logo-text .flux {
+        font-size: 20px; /* chota kar do */
+    }
+    .logo-text {
+        padding: 0 8px;
+    }
+}
+
+/* Small screens (mobile) */
+@media (max-width: 576px) {
+    .logo-text {
+        flex-wrap: wrap; /* agar fit na ho to wrap ho jaye */
+        justify-content: center; /* center align */
+        padding: 0 5px;
+    }
+    .logo-text .prism,
+    .logo-text .flux {
+        font-size: 16px; /* aur chota kar do */
+    }
+}
+
+.logo {
+	display: flex;
+	align-items: center;
+	text-decoration: none;
+	position: relative;
+}
+
+.logo-icon {
+	width: 45px;
+	height: 45px;
+	margin-right: 15px;
+	position: relative;
+}
+
+/* Prism-inspired logo */
+.logo-prism {
+	width: 100%;
+	height: 100%;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.prism-shape {
+	width: 30px;
+	height: 30px;
+	position: relative;
+	transform: rotate(45deg);
+	background: linear-gradient(135deg,
+			var(--accent-red) 0%,
+			var(--accent-blue) 33%,
+			var(--accent-green) 66%,
+			var(--accent-purple) 100%);
+	animation: prismShine 3s ease-in-out infinite;
+}
+
+@keyframes prismShine {
+	0%, 100% {
+		filter: brightness(1) hue-rotate(0deg);
+		transform: rotate(45deg) scale(1);
+	}
+	50% {
+		filter: brightness(1.5) hue-rotate(10deg);
+		transform: rotate(45deg) scale(1.1);
+	}
+}
+
+.prism-shape::before,
+.prism-shape::after {
+	content: '';
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	background: inherit;
+	opacity: 0.5;
+}
+
+.prism-shape::before { transform: rotate(60deg); }
+.prism-shape::after { transform: rotate(-60deg); }
+
+
+
+/* === NAVIGATION MENU === */
+.nav-menu {
+	display: flex;
+	list-style: none;
+	gap: 10px;
+	align-items: center;
+  
+}
+
+.nav-menu a {
+	color: white; 
+	text-decoration: none;
+	padding: 30px 25px;
+	transition: all 0.3s ease;
+	position: relative;
+	text-transform: uppercase;
+	font-weight: 700;
+	letter-spacing: 1px;
+	font-size: 14px;
+  
+}
+
+.nav-menu a::before {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 0;
+	height: 2px;
+	background: linear-gradient(90deg, #003161, #003161);
+	transition: width 0.3s ease;
+}
+
+/* ✅ Hover and Active Colors */
+.nav-menu a:hover {
+	color:rgb(148, 7, 7); /* hover color */
+}
+
+.nav-menu a:hover::before,
+.nav-menu a.active::before {
+	width: 80%;
+}
+
+.nav-menu a.active {
+	color:rgb(148, 7, 7) ;
+}
+
+/* === MENU TOGGLE === */
+.menu-toggle {
+	display: none;
+	flex-direction: column;
+	cursor: pointer;
+	padding: 5px;
+}
+
+.menu-toggle span {
+	width: 30px;
+	height: 3px;
+	background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+	margin: 3px 0;
+	transition: 0.3s;
+	border-radius: 2px;
+}
+
+.menu-toggle.active span:nth-child(1) {
+	transform: rotate(-45deg) translate(-5px, 6px);
+}
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) {
+	transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* === Responsive Header (Hamburger Menu) === */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+    z-index: 1100;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: rgba(18, 18, 18, 0.97);
+    flex-direction: column;
+    align-items: flex-start;
+    width: 220px;
+    padding: 15px 0;
+    border-radius: 10px;
+    display: none;
+    z-index: 1000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-menu.active {
+    display: flex;
+    animation: slideIn 0.3s ease forwards;
+  }
+
+  .nav-menu a {
+    width: 100%;
+    padding: 12px 20px;
+    text-align: left;
+  }
+
+  .nav-menu .dropdown {
+    position: relative;
+    background: none;
+    border: none;
+    padding-left: 20px;
+    display: none;
+  }
+
+  .nav-menu li.show .dropdown {
+    display: block;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+/* === SHOP DROPDOWN === */
+.nav-menu li {
+  position: relative;
+}
+
+.nav-menu .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: rgba(18, 18, 18, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  list-style: none;
+  padding: 10px 0;
+  min-width: 180px;
+  z-index: 100;
+}
+
+.nav-menu .dropdown li a {
+  color: var(--text-secondary);
+  display: block;
+  padding: 10px 20px;
+  text-transform: none;
+  font-size: 14px;
+}
+
+.nav-menu .dropdown li a:hover {
+  color: var(--accent-cyan);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Show dropdown on active class */
+.nav-menu li.show .dropdown {
+  display: block;
+}
+
+/* Arrow icon */
+.nav-menu .arrow {
+  font-size: 12px;
+  margin-left: 5px;
+  transition: transform 0.3s ease;
+}
+
+.nav-menu li.show .arrow {
+  transform: rotate(180deg);
+}
+
+
+/* === Responsive Header (Hamburger Menu) === */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+    z-index: 1100;
+  }
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: rgba(18, 18, 18, 0.97);
+    flex-direction: column;
+    align-items: flex-start;
+    width: 220px;
+    padding: 15px 0;
+    border-radius: 10px;
+    display: none;
+    z-index: 1000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+  }
+  .nav-menu.active {
+    display: flex;
+    animation: slideIn 0.3s ease forwards;
+  }
+  .nav-menu a {
+    width: 100%;
+    padding: 12px 20px;
+    text-align: left;
+  }
+  .nav-menu .dropdown {
+    position: relative;
+    background: none;
+    border: none;
+    padding-left: 20px;
+  }
+  .nav-menu li.show .dropdown {
+    display: block;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+:root {
+	--primary-black: #0a0a0a;
+	--carbon-dark: #121212;
+	--carbon-medium: #1a1a1a;
+	--carbon-light: #2a2a2a;
+	--metal-dark: #3a3a3a;
+	--metal-light: #4a4a4a;
+	--accent-red: #ff3333;
+	--accent-blue: #00a8ff;
+	--accent-green: #00ff88;
+	--accent-purple: #9945ff;
+	--accent-cyan: #00ffff;
+	--text-primary: #ffffff;
+	--text-secondary: #b0b0b0;
+	--text-dim: #808080;
+}
+
+/* Specific style for your logo */
+h2.logooo {
+    font-family: 'Arial', sans-serif; /* ya koi apna font */
+    font-size: 36px;
+    color: #ffffff; /* text color */
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0;
+    padding: 0;
+}
+
+h2.logooo span {
+    color: red; /* ELECTRIC ka alag color */
+    font-weight: 900;
+}
+
+/* 
+FOOTER STARTS HERE */
+	.custom-footer {
+  background-color: #001f3f; /* navy blue */
+  color: #fff;
+  padding: 60px 20px 20px;
+  position: relative;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-col h4 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin: 10px 0;
+}
+
+.footer-col ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: red;
+  transform: scale(1.05);
+  display: inline-block;
+}
+
+.footer-col p {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.footer-col .social-links a {
+  color: white;
+  margin-right: 12px;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.footer-col .social-links a:hover {
+  color: red;
+  transform: scale(1.2);
+}
+
+.logooo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+}
+.logooo span {
+  color: red;
+}
+
+.footer-bottom {
+  border-top: 1px solid #444;
+  text-align: center;
+  padding-top: 15px;
+  font-size: 14px;
+  color: #bbb;
+  margin-top: 40px;
+}
+
+/* 🔹 Back to Top Button */
+#backToTop {
+  display: none;
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 99;
+  font-size: 18px;
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+#backToTop:hover {
+  background-color: #fff;
+  color: red;
+  transform: scale(1.1);
+}
+
+
+/* Animated Heading */
+    .animated-heading {
+      font-size: 2rem;
+      font-family: serif;
+      color: darkblue;
+      margin: 40px 0 20px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(-50px);
+      animation: slideDown 1s forwards;
+    }
+    @keyframes slideDown { to { opacity:1; transform:translateY(0); } }
+
+   /* 🎥 Single Full-Width Video Section */
+.video-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 40px 0;
+  padding: 10px;
+  margin-top: 100px; /* 👈 navbar ke niche gap ke liye */
+}
+
+
+.video-container video {
+  width: 100%;
+  max-width: 1200px;
+  height: 380px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  object-fit: cover;
+  object-position: top; /* 👈 ye line add karo */
+}
+
+
+/* 📱 Responsive for Tablets */
+@media (max-width: 992px) {
+  .video-container video {
+    height: 300px; /* tablet par thoda aur chhota */
+  }
+}
+
+/* 📱 Responsive for Mobiles */
+@media (max-width: 576px) {
+  .video-container video {
+    height: 220px; /* mobile par chhoti screen ke hisaab se */
+  }
+}
+
+
+/* second video */
+/* 🎥 Single Full-Width Video Section */
+.video-cont {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* margin: 40px 0; */
+  padding: 10px;
+  margin-top: 50px;
+}
+
+.video-cont video {
+  width: 100%;
+  max-width: 1200px;
+  height: 380px; /* 👈 height thodi kam kar di */
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  object-fit: cover;
+  margin-top: 50px;
+}
+
+/* 📱 Responsive for Tablets */
+@media (max-width: 992px) {
+  .video-cont video {
+    height: 300px; /* tablet par thoda aur chhota */
+  }
+}
+
+/* 📱 Responsive for Mobiles */
+@media (max-width: 576px) {
+  .video-cont video {
+    height: 220px; /* mobile par chhoti screen ke hisaab se */
+  }
+}
+
+
+.para{
+  border: 4px solid darkblue;
+  border-radius: 10px;
+}
+/* 🔘 Color Buttons Style (restore these) */
+.color-btn {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid #333;
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.color-btn:hover {
+  transform: scale(1.2);
+}
+.fan-banner {
+  width: 100%;
+  height: 100px; /* 👈 thodi chhoti height */
+  background-color: #003161;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: whitesmoke;
+ 
+  text-align: center;
+  padding: 0%; /* thoda safe padding */
+  margin-bottom: 40px;
+}
+
+/* Heading inside banner */
+.fan-banner h2 {
+  font-size: 1.8rem;
+  color: whitesmoke;
+  font-weight: bold;
+ 
+  padding: 4px 16px;
+ font-family: 'Orbitron', 'Rajdhani', sans-serif;
+  margin: 0; /* 👈 remove default margin */
+  line-height: 1.2; /* text compact lagay */
+}
+
+/* 📱 Tablets */
+@media (max-width: 768px) {
+  .fan-banner {
+    height: 100px;
+  }
+  .fan-banner h2 {
+    font-size: 1.4rem;
+    padding: 6px 12px;
+  }
+}
+
+/* 📱 Mobiles */
+@media (max-width: 480px) {
+  .fan-banner {
+    height: 80px;
+  }
+  .fan-banner h2 {
+    font-size: 1.1rem;
+    padding: 4px 8px;
+  }
+}
+
+
+
+
+
+/* 🔘 Color Buttons Style (restore these) */
+.color-btn {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 2px solid #333;
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.color-btn:hover {
+  transform: scale(1.2);
+}
+
+/* Fade-in animation for table */
+  @keyframes fadeIn {
+    0% {opacity: 0; transform: translateY(30px);}
+    100% {opacity: 1; transform: translateY(0);}
+  }
+
+  /* Button hover effect */
+  .table button {
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .table button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  /* Row hover animation */
+  .table tbody tr:hover {
+    background: rgba(0, 123, 255, 0.1);
+    transition: 0.3s;
+  }
+
+/* h1 css */
+h1{
+  font-size: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: whitesmoke;
+   border: 3px solid white;
+   text-shadow: 2px 2px 2px rgb(128, 128, 128);
+  text-align: center; /* mobile view ke liye */
+  padding: 10px 20px; /* thoda space text ke around */
+  flex-wrap: wrap; /* agar text lamba ho to break ho jaye */
+  font-family: serif;
+  font-weight: bolder;
+}
+
+/* 📱 Mobile view (small screens) */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2rem;
+    border-width: 2px;
+    text-shadow: 1px 1px 2px rgb(28, 180, 231);
+  }
+}
+
+/* 📱 Extra small (very small phones) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.6rem;
+    border-width: 1.5px;
+  }
+}
+
+/* 💻 Large screens (desktop/laptop) */
+@media (min-width: 1200px) {
+  h1 {
+    font-size: 4rem;
+  }
+}
+
+/* h1 css end */
+
+/* Table Container */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on mobile */
+  margin-bottom: 1.5rem;
+}
+
+/* Table Base Style */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px; /* ensure horizontal scroll if table is wider */
+  background-color: #fff;
+}
+
+/* Table Head */
+table thead {
+  background-color: #343a40;
+  color: #fff;
+}
+
+table th, table td {
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid #dee2e6;
+  white-space: normal; /* allow text wrap for mobile */
+  vertical-align: middle;
+  font-size: 1rem;
+}
+
+/* Table Hover Effect */
+.table-hover tbody tr:hover {
+  background-color: rgba(0, 123, 255, 0.1);
+  transition: background 0.3s;
+}
+
+/* Buttons inside table */
+.table button {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.table button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Tablets (max-width: 768px) */
+@media (max-width: 768px) {
+  table th, table td {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.4rem;
+  }
+  table button {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.5rem;
+    width: 100%; /* button full width on tablet */
+  }
+}
+
+/* Mobiles (max-width: 480px) */
+@media (max-width: 480px) {
+  table th, table td {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.3rem;
+  }
+  table button {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.3rem;
+    width: 100%; /* button full width on mobile */
+  }
+}
+
+/* Optional: Shadow/Scroll indicator for mobile */
+.table-responsive::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 3px;
+}
+
+.colors{
+  color: #001f3f;
+  border: 2px solid #003161;
+}
+
+.card {
+  max-width: 250px;   /* card ki width limit kar di */
+  padding: 10px !important;  /* andar ka space kam */
+}
+
+.card img {
+  height: 180px !important;  /* image chhoti kar di */
+}
+
+.card-title {
+  font-size: 1rem; /* title chhota */
+}
+
+.card-body p {
+  font-size: 0.9rem; /* price text chhota */
+}
+
+.btn-sm {
+  font-size: 0.8rem; /* button chhota */
+  padding: 5px 10px;
+}
+.image-container {
+    position: relative; /* ✅ ensures overlay stays only on image */
+    overflow: hidden;   /* prevents blue layer from overflowing */
+}
+
+.image-container img {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.image-container:hover img {
+    transform: scale(1.1);
+}
+
+/* Blue overlay with text on hover */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 49, 97, 0.8);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+    padding: 15px;
+}
+
+.image-container:hover .overlay {
+    opacity: 1;
+}
+.image-container .badge {
+  margin-top: 10px;
+  margin-right: 10px;
+  z-index: 2; /* ensures it stays above overlay */}
+  .bigcards {
+  border: 0;
+}
+
+.bigcards .card {
+  transition: all 0.3s ease;
+  border: 3px solid transparent; /* 👈 pehle se border rakho */
+}
+
+.bigcards .card:hover {
+  transform: scale(1.05);
+  border-color:#003161; /* 👈 border bas color change kare */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+.btn:hover{
+  background-color: darkred;
+}
+.vedio{
+  margin-top: 100px;
+}
+.heading{
+  margin-top: 50px;
+}
+
+.pp{
+  margin-top: 100px;
+}
